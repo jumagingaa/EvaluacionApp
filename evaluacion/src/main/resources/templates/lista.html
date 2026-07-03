@@ -1,0 +1,31 @@
+<h2>Materias</h2>
+
+<a href="/materias/nueva">Nueva materia</a>
+
+<table border="1">
+    <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Créditos</th>
+        <th>Semestre</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:each="m : ${materias}">
+        <td th:text="${m.codigo}"></td>
+        <td th:text="${m.nombre}"></td>
+        <td th:text="${m.creditos}"></td>
+        <td th:text="${m.semestre}"></td>
+        <td>
+            <a th:href="@{/materias/{id}/editar(id=${m.id})}">Editar</a>
+
+            <form th:action="@{/materias/{id}/eliminar(id=${m.id})}" method="post">
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Cerrar sesión</button>
+</form>

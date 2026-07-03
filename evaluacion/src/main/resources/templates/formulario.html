@@ -1,0 +1,25 @@
+<h2>Formulario Materia</h2>
+
+<form th:action="${materia.id == null} ? @{/materias} : @{/materias/{id}(id=${materia.id})}"
+      th:object="${materia}" method="post">
+
+    <label>Código:</label>
+    <input type="text" th:field="*{codigo}" minlength="6" maxlength="6" required>
+    <p th:errors="*{codigo}"></p>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" minlength="5" maxlength="80" required>
+    <p th:errors="*{nombre}"></p>
+
+    <label>Créditos:</label>
+    <input type="number" th:field="*{creditos}" min="1" max="6" required>
+    <p th:errors="*{creditos}"></p>
+
+    <label>Semestre:</label>
+    <input type="number" th:field="*{semestre}" min="1" max="10" required>
+    <p th:errors="*{semestre}"></p>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<a href="/materias">Volver</a>
